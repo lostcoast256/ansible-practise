@@ -1,0 +1,7 @@
+- hosts: webservers
+  tasks:
+    - name: Write memory settings
+      ansible.builtin.template:
+        src: templates/pg-memory.conf.j2
+        dest: /var/tmp/pg-memory.conf
+        mode: "0644"

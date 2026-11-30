@@ -1,0 +1,10 @@
+---
+- hosts: webservers
+  tasks:
+    - name: Show server memory
+      ansible.builtin.debug:
+        var: ansible_facts['memtotal_mb']
+
+    - name: Show distribution
+      ansible.builtin.debug:
+        var: ansible_facts['distribution']
