@@ -1,0 +1,22 @@
+- hosts: webservers
+  vars:
+    show_details: true
+  tasks:
+  - name: Install git on Debian
+    ansible.builtin.apt:
+       name: git
+       state: present
+    when: ansible_facts['os_family'] == 'Debian' and ansible_facts['distribution'] == 'Ubuntu'
+    become: true
+
+  - name: Install git on RedHat
+    ansible.builtin.dnf:
+      name: git
+      state: present
+    when: ansible_facts['os_family'] == 'RedHat' and ansible_facts['distribution'] == 'Fedora'
+    become: true
+
+  - name: Show details
+    ansible.builtin.debug:
+      msg: {{ ansible_facts['os_family'] }} 
+
